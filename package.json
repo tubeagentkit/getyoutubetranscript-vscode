@@ -1,0 +1,143 @@
+{
+  "name": "getyoutubetranscript",
+  "displayName": "YouTube Transcript",
+  "description": "Get any YouTube video's transcript inside VS Code, Cursor or Windsurf. Insert it into your notes or let Copilot agent fetch it.",
+  "version": "0.1.0",
+  "publisher": "getyoutubetranscript",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://getyoutubetranscript.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tubeagentkit/getyoutubetranscript-vscode.git"
+  },
+  "bugs": {
+    "url": "https://getyoutubetranscript.com/contact"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other",
+    "AI"
+  ],
+  "keywords": [
+    "youtube",
+    "transcript",
+    "captions",
+    "subtitles",
+    "copilot",
+    "cursor",
+    "mcp",
+    "summarize"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "getyoutubetranscript.open",
+        "title": "Get Transcript (open in editor)",
+        "category": "YouTube Transcript"
+      },
+      {
+        "command": "getyoutubetranscript.insert",
+        "title": "Get Transcript (insert at cursor)",
+        "category": "YouTube Transcript"
+      },
+      {
+        "command": "getyoutubetranscript.copy",
+        "title": "Get Transcript (copy to clipboard)",
+        "category": "YouTube Transcript"
+      },
+      {
+        "command": "getyoutubetranscript.setApiKey",
+        "title": "Set API Key",
+        "category": "YouTube Transcript"
+      },
+      {
+        "command": "getyoutubetranscript.clearApiKey",
+        "title": "Remove API Key",
+        "category": "YouTube Transcript"
+      },
+      {
+        "command": "getyoutubetranscript.showCredits",
+        "title": "Show Credit Balance",
+        "category": "YouTube Transcript"
+      }
+    ],
+    "configuration": {
+      "title": "YouTube Transcript",
+      "properties": {
+        "youtubeTranscript.language": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Caption language code, for example `en`, `es` or `ja`. Leave empty for the video's default language."
+        },
+        "youtubeTranscript.timestamps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add a clickable timestamp to every line. Same credit cost either way."
+        },
+        "youtubeTranscript.format": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "text"
+          ],
+          "default": "markdown",
+          "description": "Markdown adds a title and source link. Text is the transcript only."
+        }
+      }
+    },
+    "languageModelTools": [
+      {
+        "name": "getyoutubetranscript_get",
+        "toolReferenceName": "youtubeTranscript",
+        "displayName": "Get YouTube Transcript",
+        "modelDescription": "Fetch the spoken-word transcript of a YouTube video. Use it when the user shares a YouTube link or video ID and wants it summarized, quoted, analysed or turned into notes or code. Costs 1 credit per successful call.",
+        "userDescription": "Fetch the transcript of a YouTube video",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(play)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "video": {
+              "type": "string",
+              "description": "A YouTube URL (watch, youtu.be or shorts) or an 11-character video ID."
+            },
+            "language": {
+              "type": "string",
+              "description": "Optional caption language code such as en or es. Omit to use the video's default."
+            },
+            "timestamps": {
+              "type": "boolean",
+              "description": "Set true only when the user needs timestamps, for example to find where something is said."
+            }
+          },
+          "required": [
+            "video"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "vscode:prepublish": "npm run typecheck && node esbuild.mjs --production",
+    "package": "vsce package --no-dependencies",
+    "test:host": "node --import tsx test/host/runTest.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "ovsx": "^0.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
