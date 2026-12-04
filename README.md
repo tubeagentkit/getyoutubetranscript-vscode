@@ -16,7 +16,7 @@ Open the Command Palette and type `YouTube Transcript`.
 
 ## Setup
 
-1. Create an account at [getyoutubetranscript.com/developers](https://getyoutubetranscript.com/developers). New accounts get 100 credits.
+1. Create an account at [getyoutubetranscript.com/developers](https://getyoutubetranscript.com/developers). See [pricing](https://getyoutubetranscript.com/pricing) for plans and credits.
 2. Run **YouTube Transcript: Set API Key** and paste your key. It is stored in your editor's secret storage, not in settings files.
 
 You can also set the `YOUTUBE_TRANSCRIPT_API_KEY` environment variable instead.
@@ -31,7 +31,7 @@ You can also set the `YOUTUBE_TRANSCRIPT_API_KEY` environment variable instead.
 
 ## Pricing
 
-Each successful transcript costs 1 credit. Failed requests cost nothing. After the 100 signup credits, plans start at $5 per month. See [pricing](https://getyoutubetranscript.com/pricing).
+Each successful transcript costs 1 credit. Failed requests cost nothing. For plans and credits, see [pricing](https://getyoutubetranscript.com/pricing).
 
 ## Privacy
 
